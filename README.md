@@ -1,4 +1,4 @@
-# design-gate — 설계 게이트 (v1.2.0)
+# design-gate — 설계 게이트 (v1.3.0)
 
 게이트가 하는 일은 셋이다: 시작 전에 뜻을 맞추고, 끝에 독립된 눈으로 검증해 정직하게 보고하고, 되돌릴 수 없는 행동은 실행 전에 확인한다. 그 사이는 Claude가 판단한다.
 v1.0에서 무엇을 왜 뺐는지, 규칙마다 어떤 가정에서 나왔고 언제 빼는지: [docs/1.0.0-thin-core.md](docs/1.0.0-thin-core.md). v0.5.4까지의 옛 설계 문서는 이 공개판에 넣지 않았다.
@@ -7,10 +7,10 @@ v1.0에서 무엇을 왜 뺐는지, 규칙마다 어떤 가정에서 나왔고 �
 | 경로 | 역할 |
 |---|---|
 | `skills/gate/SKILL.md` | 진입 스킬 `/design-gate:gate` — 크기 가늠, 큰 일의 흐름, 멈추는 경우, 되돌릴 수 없는 행동, 완료 보고 |
-| `skills/gate/references/` | `grading.md`(크기), `align.md`(뜻 맞추기), `purpose.md`(목적 문답·도전 목표·기한), `completion.md`(독립 검증·완료 보고), `tools.md`(설치된 스킬을 역할대로 고르기·위임 블록), `arbiter-module.md` + `arbiter/`(선택 모듈: 판정자) |
+| `skills/gate/references/` | `grading.md`(크기), `align.md`(뜻 맞추기), `purpose.md`(목적 문답·도전 목표·기한), `field.md`(분야 조사·방법 고르기), `completion.md`(독립 검증·완료 보고), `tools.md`(설치된 스킬을 역할대로 고르기·위임 블록), `arbiter-module.md` + `arbiter/`(선택 모듈: 판정자) |
 | `agents/` | `design-gate:grader`(끝의 독립 검증), `design-gate:design-critic`(설계 비평, 선택), `design-gate:researcher`(조사), `design-gate:arbiter-designer`(판정자 모듈 전용) |
 | `hooks/` | 강제 둘: `guard_external.py`, `guard_secrets.py`. `design/STATE`가 있는 프로젝트에서만 작동 |
-| `bin/new-design.sh` | 큰 일의 작업 폴더 만들기: `design/BRIEF.md`·`GATE-LOG.md`·`STATE`, `_scratch/` |
+| `bin/new-design.sh` | 큰 일의 작업 폴더 만들기: `design/BRIEF.md`·`FIELD.md`·`GATE-LOG.md`·`STATE`, `_scratch/` |
 | `bin/judge.py` | 판정자 모듈의 공용 판정 도구 (판정자 에이전트 실행·집계, 대조 L1~L9). 핵심 흐름은 쓰지 않는다 |
 | `templates/` | `BRIEF-core.md`(기본), `GATE-LOG.md`(결정 기록), 판정자 모듈용 `BRIEF.md`·`ARBITER.md`·`CASE-TABLE.md` |
 | `tests/` | hook·판정 도구 시험 |
@@ -53,6 +53,7 @@ claude plugin install design-gate@design-gate-local
 큰 일은 v1.2.0 초안으로 한 건(개인용 계획 도구, 2026-12-17)만 처음부터 끝까지 해 봤다. 그 뒤에 넣은 여섯 가지(채우는 칸, 완료 뒤 재채점 등)는 사례 판정만 했고 실제 작업에서는 써 보지 않았다. 판정자 모듈도 v1.0 구조에서 돌려 보지 않았다. 권한 창 문구는 실제 화면에서 다시 확인해야 한다.
 
 ## 변경 기록
+- 1.3.0 (2026-12-17): 분야 조사와 방법 고르기 (`references/field.md`) — 목표 숫자를 정하기 전에 관련 분야를 모두 훑어 최고 수준을 보여 주고, 중요한 분야는 좋은 결과의 기준 → 뛰어난 사람 → 도구 순서로 깊게 조사한다. 찾은 방법은 유명세가 아니라 원래 방법과 작은 실물로 겨뤄 고른다. 취향과 갈리면 잃는 것을 보이고 사용자가 정한다. 막힌 출처는 도움을 청하고, 확인한 출처는 개인 폴더의 출처 노트에 쌓는다. 작업 폴더에 `design/FIELD.md`, `GATE-LOG.md`에 #2 방법 고르기 칸.
 - 1.2.0 (2026-12-17): 목적 세우기와 도전 (`references/purpose.md`) — 네 칸의 요소 11개를 찰 때까지 하나씩 묻고, 사용자의 답 위에 Claude의 의견을 하나씩 얹는다. 개수 상한 대신 헛돈 답 두 번이면 그 칸을 멈춘다. 목표는 도전 목표와 최저선 두 줄에 수치·조건·기한을 적고, 범위는 크게 시작해 이유가 있을 때만 줄인다. 제작은 어려운 것부터 시험 → 최저선 확보 → 기한까지 올리기. "예상 자원의 2배" 멈춤은 "기한에 닿음"으로 바꿈. 필수 확정 최대 7개 → 5개. 첫 실제 작업에서 드러난 것 여섯 가지도 반영: 결과를 가르는 숫자의 근거(원문/요약/짐작), 제작 시작 점검 두 칸(첫 보여주기·원문이 아닌 숫자), 합의한 것이 빠지면 바로 세 줄로 알리기, 완료 뒤에 더한 것의 재채점, 요소 "쓰는 동안 챙길 것", 시간 구간과 시도 기록은 여러 날 걸리는 일에만.
 - 1.1.4 (2026-12-16): 비밀 파일 hook이 놓치던 것을 막음 — 터미널 명령으로 쓰기(`> .env`, `cp`·`mv`·`tee`·`sed -i`, `curl -o`, `python -c` 등)와 `.env.production`·`.dev.vars`·`id_rsa`·`credentials.json` 같은 이름. 읽기·지우기, `.env.example` 같은 견본과 견본 복사, 프로젝트 밖으로 쓰기는 막지 않는다. 변수로 만든 이름이나 실행한 스크립트 안의 쓰기는 보지 못한다 (`tests/test_secrets_gaps.py`).
 - 1.1.3 (2026-12-16): 판정자 모듈이 방향을 다시 연 뒤에도 옛 고정본을 보던 문제를 고침 — 옛 프로젝트는 phase로, v1.0은 나중에 쓴 쪽으로 정하고 L8 결과와 P1 계획에 읽은 정의서를 남긴다 (`judge.py` `_current_spec_path`). `align.md`에 "지금 시험할 수 있는 가정은 먼저 시험한다"와 대리 모델로 말투 기준 미리 해 보기, `tools.md`에 app-maker 켜는 때와 켜는 법.

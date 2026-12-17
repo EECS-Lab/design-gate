@@ -48,7 +48,7 @@ class NewDesign(unittest.TestCase):
         r = self.make()
         self.assertEqual(r.returncode, 0, r.stderr)
         d = self.proj / "design"
-        self.assertEqual(sorted(p.name for p in d.iterdir()), ["BRIEF.md", "GATE-LOG.md", "STATE"])
+        self.assertEqual(sorted(p.name for p in d.iterdir()), ["BRIEF.md", "FIELD.md", "GATE-LOG.md", "STATE"])
         self.assertTrue((self.proj / "_scratch").is_dir())
         brief = (d / "BRIEF.md").read_text(encoding="utf-8")
         self.assertIn("시험 작업", brief)
@@ -151,6 +151,26 @@ class SkillIsThin(unittest.TestCase):
             line = next(l for l in text.splitlines() if "1/4" in l)
             self.assertIn("여러 날 걸리는 일만", line)
 
+    def test_field_research(self):
+        """분야 조사: 기준 → 사람 → 도구. 겨뤄서 고르고, 취향과 갈리면 사용자가 정하고, 막힌 출처는 부탁한다."""
+        read = lambda *p: ROOT.joinpath(*p).read_text(encoding="utf-8")  # noqa: E731
+        refs = ("skills", "gate", "references")
+        field = read(*refs, "field.md")
+        for part in ("결과물로 증명됐는가", "모두** 적는다", "개수는 정해 두지 않는다", "독립된 출처 3곳", "새로 3곳을 연달아", "반대 의견", "15%",
+                     "막힌 출처: <", "비밀번호는 받지 않는다", "자동 접속 금지", "결과를 본 뒤 바꾸지 않는다", "공식 예제를 먼저 재현",
+                     "사용자가 정한다", "고르기 전까지는 사용자의 방식으로", "먼저 묻는다", "~/.claude/design-gate/fields/", "원문을 옮기지 않고"):
+            self.assertIn(part, field)
+        for doc in (read("skills", "gate", "SKILL.md"), read(*refs, "align.md"), read(*refs, "purpose.md"), read(*refs, "completion.md")):
+            self.assertIn("field.md", doc)
+        self.assertIn("분야 조사: <", read(*refs, "align.md").split("## 확인 요약")[1].split("```")[1])
+        recap = read(*refs, "purpose.md").split("## 4.")[1].split("```")[1]   # 깊게 볼 분야는 되짚기에서 목적과 함께 확인받는다
+        self.assertIn("깊게 조사할 분야: <", recap)
+        self.assertNotIn("깊게 볼 분야: <", field)
+        self.assertIn("## 분야 조사", read("templates", "BRIEF-core.md"))
+        second = read("templates", "GATE-LOG.md").split("## #2")[1].split("<!--")[0]   # 실제로 생기는 칸
+        self.assertIn("이기는 조건 (결과를 보기 전에 적는다): <", second)
+        self.assertIn("## 분야 조사 모드", read("agents", "researcher.md"))
+
     def test_fix_after_grading_is_regraded(self):
         """재채점 조건은 판정 이름이 아니라 결과물을 고쳤는가이다 (관찰 #20)."""
         read = lambda *p: ROOT.joinpath(*p).read_text(encoding="utf-8")  # noqa: E731
@@ -175,10 +195,10 @@ class SkillIsThin(unittest.TestCase):
 
     def test_referenced_files_exist(self):
         refs = ROOT / "skills" / "gate" / "references"
-        for name in ("grading.md", "align.md", "purpose.md", "completion.md", "tools.md", "arbiter-module.md",
+        for name in ("grading.md", "align.md", "purpose.md", "field.md", "completion.md", "tools.md", "arbiter-module.md",
                      "arbiter/derivation.md", "arbiter/grader-roles.md"):
             self.assertTrue((refs / name).is_file(), name)
-        for name in ("BRIEF-core.md", "GATE-LOG.md", "BRIEF.md", "ARBITER.md", "CASE-TABLE.md"):
+        for name in ("BRIEF-core.md", "FIELD.md", "GATE-LOG.md", "BRIEF.md", "ARBITER.md", "CASE-TABLE.md"):
             self.assertTrue((ROOT / "templates" / name).is_file(), name)
         self.assertTrue((ROOT / "docs" / "1.0.0-thin-core.md").is_file())
 
