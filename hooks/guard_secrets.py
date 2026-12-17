@@ -1,6 +1,6 @@
 """강제 3 (§4.4 1차): 비밀 정보 파일 쓰기 차단 — 파일 도구(Write·Edit·NotebookEdit)와 터미널 명령(Bash).
 
-SECRET_RE 는 app-maker-harness hooks/guard-secrets.sh 의 것을 그대로 복사한다 (같은지는 tests/test_guards.py 가 확인).
+SECRET_RE 는 app-maker-harness hooks/guard-secrets.sh 의 것을 그대로 복사한다.
 app-maker 쪽은 harness.config 가 있는 프로젝트에서만 작동하므로 설계 게이트 프로젝트용으로 따로 둔다.
 거기 없는 이름은 MORE_RE 에 더한다 (v1.1.4).
 

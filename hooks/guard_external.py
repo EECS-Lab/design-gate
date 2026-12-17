@@ -65,7 +65,7 @@ PATTERNS = [
     ("전송", START + r"(scp|sftp|mail|sendmail|mutt)(?![\w./-])", "send"),
     ("전송", r"\brsync\b.*\S+:\S*", "send"),
 ]
-# hooks.json 의 matcher 와 같은 목록이어야 한다 (tests/test_guard_gaps.py 가 확인)
+# hooks.json 의 matcher 와 같은 목록이어야 한다
 MCP_EXTERNAL = re.compile(r"^mcp__.*__(send.*|post_.*|reply.*|forward|delete.*|trash.*|share_file|publish.*|edit_version"
                           r"|respond_to_event|create_event|update_event|create_pull_request)$")
 

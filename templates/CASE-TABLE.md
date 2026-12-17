@@ -1,6 +1,6 @@
 # 사례 표 — <판정자> / <결과물 종류>
 
-작성: 판정자 설계자  · 위치: `design/agents/case-table.md`
+작성: 판정자 설계자 · 위치: `design/agents/case-table.md`
 이 표는 **공용 도구가 읽는다** (`bin/judge.py cases`): 사례 인용 대조(L7) → 통과하면 역할 분류(필수·탁월·금지·미분류)를 계산해 `design/agents/case-roles.json`에 쓴다. 칸 이름과 절 제목을 바꾸지 않는다.
 
 ## 사례

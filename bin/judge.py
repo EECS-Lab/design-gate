@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""공용 판정 도구 (v0.4.0, 정본 §8, 확인 장치 L1).
+"""공용 판정 도구 (v0.4.0, 확인 장치 L1).
 
 grader는 이 계산을 프로젝트마다 새로 짜지 않는다 (grader K1).
-검증: 계산부 tests/test_judge.py, 실행부 tests/test_judge_run.py.
 구현된 것:
 - 계산부 — α, 이항·부호 검정, 최소 건수, 필요한 비교 대상 수, 반복 횟수, 인용 대조, 순서 필터,
   Q1 모델별 민감·일치와 신뢰 상태, Q4 기준별 통과와 A1 상태, 역할 분류
@@ -4230,7 +4229,7 @@ def completion_ready(root):
     return probs, body
 
 
-# ── 부담 측정 (정본 §11 7단계: 방향 합의 소요 시간, 호출 수, 잘못 막힌 횟수) ─────────────────
+# ── 부담 측정 ─────────────────
 
 def _ts(text):
     return time.mktime(time.strptime(text[:19], "%Y-%m-%dT%H:%M:%S"))
