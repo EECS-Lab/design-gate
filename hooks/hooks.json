@@ -1,0 +1,27 @@
+{
+  "description": "설계 게이트 v1.0 — 강제는 둘뿐: 되돌리기 어려운 실행 전 사용자 확인, 비밀 정보 파일 쓰기 차단. 프로젝트에 design/STATE 가 있을 때만 작동. (승인 원장·단계별 쓰기 차단·검증 코드 고정은 v1.0에서 뺌)",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*__(send.*|post_.*|reply.*|forward|delete.*|trash.*|share_file|publish.*|edit_version|respond_to_event|create_event|update_event|create_pull_request)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard_external.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/guard_secrets.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

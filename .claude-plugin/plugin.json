@@ -1,0 +1,16 @@
+{
+  "name": "design-gate",
+  "version": "1.2.0",
+  "description": "설계 게이트 v1.0 (얇은 핵심): 큰 일은 시작 전에 목적·성공 기준·안 할 것을 한 번 맞추고, 끝에 독립 검증과 정직한 완료 보고를 하며, 되돌릴 수 없는 행동은 실행 전에 확인한다. 그 사이는 Claude가 판단한다. 강제(hook)는 외부 행동 확인과 비밀 파일 차단 둘뿐. 판정자 절차(bin/judge.py)는 사용자가 켜는 선택 모듈. 바뀐 이유: docs/1.0.0-thin-core.md",
+  "author": {
+    "name": "design-gate"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "gate",
+    "brief",
+    "verification",
+    "workflow"
+  ]
+}

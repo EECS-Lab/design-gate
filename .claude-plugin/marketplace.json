@@ -1,0 +1,13 @@
+{
+  "name": "design-gate-local",
+  "owner": {
+    "name": "design-gate"
+  },
+  "plugins": [
+    {
+      "name": "design-gate",
+      "source": "./",
+      "description": "설계 게이트 하네스: 설계는 설계 게이트가, 구현은 제작 하네스가."
+    }
+  ]
+}
